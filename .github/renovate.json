@@ -1,5 +1,5 @@
 {
-  "extends": ["github>3846masa/configs//renovate/default#fde6015cc9703c2aee5630993ba80e43ce7120ba"],
+  "extends": ["github>3846masa/configs//renovate/default#33420513af965d8dc7e32043b37f1a1125006d80"],
   "npm": {
     "packageRules": [
       {
