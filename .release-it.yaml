@@ -8,6 +8,8 @@ github:
   tokenRef: RELEASE_GITHUB_TOKEN
 npm:
   publish: false
+hooks:
+  'before:git:release': 'prettier --write CHANGELOG.md && git add CHANGELOG.md'
 plugins:
   '@release-it/conventional-changelog':
     infile: CHANGELOG.md
