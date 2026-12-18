@@ -68,7 +68,7 @@ jobs:
     name: Release
     needs:
       - passed
-    if: "github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'chore: release')))"
+    if: "github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'chore: release'))"
     runs-on: ubuntu-latest
     concurrency:
       group: release
