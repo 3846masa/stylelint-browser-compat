@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0-alpha.5](https://github.com/3846masa/css-browser-compat/compare/v2.0.0-alpha.4...v2.0.0-alpha.5) (2026-12-18)
+
+### Features
+
+- distinguish partial implementations in diagnostics ([fd9ee5d](https://github.com/3846masa/css-browser-compat/commit/fd9ee5dc06ebdf61dea2a0308ffca5b837dd331c))
+
+### Bug Fixes
+
+- skip grid-attributed values outside a grid context ([57c1f51](https://github.com/3846masa/css-browser-compat/commit/57c1f5188c09820eca19780ec86920da1b22ddf8))
+- use hand-written flex value versions for layout contexts ([60d7276](https://github.com/3846masa/css-browser-compat/commit/60d72764ebb26d93c340db7586d5ebe2d689aea2))
+
 ## [2.0.0-alpha.4](https://github.com/3846masa/css-browser-compat/compare/v2.0.0-alpha.3...v2.0.0-alpha.4) (2026-12-18)
 
 ## [2.0.0-alpha.3](https://github.com/3846masa/css-browser-compat/compare/v2.0.0-alpha.2...v2.0.0-alpha.3) (2026-12-18)
