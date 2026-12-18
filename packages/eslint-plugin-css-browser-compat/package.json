@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-css-browser-compat",
-  "version": "2.0.0-alpha.3",
+  "version": "2.0.0-alpha.4",
   "description": "Yet another ESLint plugin for @eslint/css to detect compatibility of CSS features.",
   "keywords": [
     "eslint",
