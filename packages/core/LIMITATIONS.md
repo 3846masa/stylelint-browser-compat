@@ -29,6 +29,8 @@ The following features cannot be determined from syntax alone, so they are detec
 - Browser targets without compat data (for example `node`) are skipped instead of being reported as unsupported.
 - Browserslist targets that have no mapping (for example `op_mini`, `ie_mob`, `kaios` and Safari `TP`) are ignored. If no target remains, `lint` throws instead of silently succeeding.
 - `≤X` version entries are trusted as supported, because the exact version is unknown.
+- Value keywords such as `align-items: stretch` and `justify-content: space-between` have a single BCD support entry with no per-layout-context versions. They are therefore reported even when the browser supports them in the layout context in use (flex supports them earlier than grid). Only the `context_flex` / `context_grid` entries are context-aware.
+- When a target only partially implements a feature, it is reported as "partially supported" with the BCD notes unless `allow.partialImplementation` is enabled. The notes describe the partial behaviour.
 - When browserslist selects several versions of one browser, only the oldest is checked. This is conservative for added features, but a feature removed in a newer version can be missed.
 - Stylesheets, selectors and values nested more than 256 levels deep are rejected with an error instead of being analysed.
 - Selectors and media conditions inside at-rule preludes other than `@media` / `@supports` (e.g. `@scope`, `@import`, `@custom-media`, `@custom-selector`) are not analysed yet. The selector argument of `@supports selector()` is also only checked as a `@supports` feature, not walked as a selector.

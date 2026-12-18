@@ -85,11 +85,13 @@ Both adapters accept the same options.
   - Accepts an array of feature ids to allow. Matching is exact, so allowing `at-rules.supports` does not allow `at-rules.supports.font-tech`.
   - Feature ids are from [@mdn/browser-compat-data](https://github.com/mdn/browser-compat-data).
     - For example, if you want to use `@supports` at-rules, pass `at-rules.supports`.
+  - Use this to allow specific features; use `allow.partialImplementation` to allow every partial implementation.
 - `allow.flagged` (boolean, optional)
   - Allows features that are available when the browser's feature flags is enabled.
   - `false` by default.
 - `allow.partialImplementation` (boolean, optional)
   - Allows features that are partial implementations.
+  - When disabled, a target that only partially implements a feature is reported as partially supported, with the notes from [@mdn/browser-compat-data](https://github.com/mdn/browser-compat-data).
   - `false` by default.
 - `allow.prefix` (boolean, optional)
   - Allows vendor-prefixed syntax (properties, functions, pseudo-elements, media features, at-rules) and prefixed compat data entries.

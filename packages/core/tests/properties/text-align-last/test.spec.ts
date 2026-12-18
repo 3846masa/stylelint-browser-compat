@@ -24,10 +24,11 @@ testRule({
       column: 3,
       endLine: 2,
       endColumn: 18,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'properties.text-align-last',
         '"text-align-last" property',
         'IE 6',
+        'IE only supports <code>text-align-last</code> when <code>text-align</code> is set to <code>justify</code>. The <code>start</code> and <code>end</code> values are not supported.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-align-last',
       ),
     },

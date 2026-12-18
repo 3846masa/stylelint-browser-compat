@@ -18,10 +18,11 @@ testRule({
       endColumn: 30,
       endLine: 2,
       line: 2,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'properties.overscroll-behavior-y.none',
         '"none" value specified as overscroll-behavior-y',
         'Edge 18',
+        'The <code>none</code> value incorrectly behaves as <code>contain</code> (allowing for the elastic bounce effect).',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-y',
       ),
     },

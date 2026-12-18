@@ -18,10 +18,11 @@ testRule({
       endColumn: 35,
       endLine: 2,
       line: 2,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'properties.box-decoration-break.clone',
         '"clone()" function specified as box-decoration-break',
         'Chrome 129',
+        'This value was only supported with the -webkit- prefix.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-decoration-break',
       ),
     },

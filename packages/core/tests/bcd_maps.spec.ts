@@ -53,7 +53,9 @@ test('every literal feature id in the source exists in BCD', () => {
 test('every feature id expected by a spec exists in BCD', () => {
   const ids = new Set<string>();
   for (const file of walkFiles(testsRoot)) {
-    for (const match of fs.readFileSync(file, 'utf8').matchAll(/messages\.rejected\(\s*'([^']+)'/g)) {
+    for (const match of fs
+      .readFileSync(file, 'utf8')
+      .matchAll(/messages\.(?:partiallySupported|rejected)\(\s*'([^']+)'/g)) {
       ids.add(match[1] as string);
     }
   }

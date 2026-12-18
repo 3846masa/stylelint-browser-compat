@@ -18,10 +18,11 @@ testRule({
       endColumn: 16,
       endLine: 2,
       line: 2,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'properties.hyphens.auto',
         '"auto" value specified as hyphens',
         'Chrome 87',
+        'Only supported on macOS.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens',
       ),
     },

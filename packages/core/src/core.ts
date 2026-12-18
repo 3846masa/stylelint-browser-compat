@@ -8,7 +8,7 @@ import { setBounded } from '~/cache_utils';
 import { collectFeatures } from '~/collect_features';
 import { createDocumentView } from '~/document';
 import { CompatError } from '~/errors';
-import { isSupported } from '~/is_supported';
+import { getPartialSupport, isSupported } from '~/is_supported';
 import { messages } from '~/messages';
 import { parseOptions } from '~/options';
 import type { Options } from '~/options';
@@ -112,19 +112,50 @@ function diagnoseFeature(feature: Feature, targets: Target[], options: Options):
     ];
   }
 
-  const notSupportedTargets = targets.filter((target) => {
+  const unsupportedTargets = targets.filter((target) => {
     return isSupported(support, target, { allow: options.allow }) === false;
   });
 
-  if (notSupportedTargets.length === 0) {
+  if (unsupportedTargets.length === 0) {
     return [];
   }
 
-  const notSupportedTargetText = Array.from(
-    new Map(notSupportedTargets.map((target) => [target.target.name, target])).values(),
-  )
-    .map((target) => `${target.target.name} ${target.versionString}`)
-    .join(', ');
+  const formatTargets = (list: Target[]): string =>
+    Array.from(new Map(list.map((target) => [target.target.name, target])).values())
+      .map((target) => `${target.target.name} ${target.versionString}`)
+      .join(', ');
+
+  const partialTargets: Array<{ notes: string | undefined; target: Target }> = [];
+  const rejectedTargets: Target[] = [];
+  for (const target of unsupportedTargets) {
+    const partial = getPartialSupport(support, target);
+    const wouldBeSupported =
+      partial != null &&
+      isSupported(support, target, { allow: { ...options.allow, partialImplementation: true } }) === true;
+    if (wouldBeSupported) {
+      partialTargets.push({ notes: partial.notes, target });
+    } else {
+      rejectedTargets.push(target);
+    }
+  }
+
+  if (rejectedTargets.length === 0) {
+    const notes = [...new Set(partialTargets.map(({ notes }) => notes).filter((note) => note != null))].join(' ');
+    return [
+      {
+        end,
+        featureId: feature.id,
+        message: messages.partiallySupported(
+          feature.id,
+          feature.name,
+          formatTargets(partialTargets.map(({ target }) => target)),
+          notes,
+          mdnUrl ?? findMdnUrl(feature.id) ?? '',
+        ),
+        start,
+      },
+    ];
+  }
 
   return [
     {
@@ -133,7 +164,7 @@ function diagnoseFeature(feature: Feature, targets: Target[], options: Options):
       message: messages.rejected(
         feature.id,
         feature.name,
-        notSupportedTargetText,
+        formatTargets(unsupportedTargets),
         mdnUrl ?? findMdnUrl(feature.id) ?? '',
       ),
       start,

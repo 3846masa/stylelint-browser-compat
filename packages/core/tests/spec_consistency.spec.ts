@@ -26,7 +26,9 @@ function bcdPath(file: string): string {
 }
 
 function expectedFeatureIds(text: string): string[] {
-  return [...text.matchAll(/messages\.rejected\(\s*'([^']+)'/g)].map((match) => match[1] as string);
+  return [...text.matchAll(/messages\.(?:partiallySupported|rejected)\(\s*'([^']+)'/g)].map(
+    (match) => match[1] as string,
+  );
 }
 
 function isRelated(id: string, bcd: string): boolean {

@@ -18,10 +18,11 @@ testRule({
       endColumn: 24,
       endLine: 2,
       line: 2,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'properties.display.inline-block',
         '"inline-block" value specified as display',
         'IE 7',
+        'Until Internet Explorer 8, <code>inline-block</code> is only for natural inline elements.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/display',
       ),
     },

@@ -17,10 +17,11 @@ testRule({
       endColumn: 2,
       endLine: 1,
       line: 1,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'selectors.nesting',
         'Nesting selector',
         'Chrome 119',
+        'Does not support nested rules that start with a type selector.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/Nesting_selector',
       ),
     },

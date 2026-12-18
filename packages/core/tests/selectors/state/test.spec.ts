@@ -17,10 +17,11 @@ testRule({
       endColumn: 7,
       endLine: 1,
       line: 1,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'selectors.state',
         '":state" pseudo-class',
         'Chrome 124',
+        'Uses a dashed-ident (such as <code>:--foo</code>) instead of <code>:state()</code>.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:state',
       ),
     },

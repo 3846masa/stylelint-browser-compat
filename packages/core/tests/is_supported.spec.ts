@@ -1,7 +1,7 @@
 import type { BrowserName, SupportBlock } from '@mdn/browser-compat-data';
 import { describe, expect, test } from 'vitest';
 
-import { isSupported } from '~/is_supported';
+import { getPartialSupport, isSupported } from '~/is_supported';
 import type { Target } from '~/types';
 
 const defaultOptions = {
@@ -104,5 +104,27 @@ describe('isSupported', () => {
     const block = support({ version_added: '10', version_removed: '15' });
     expect(isSupported(block, target('12'), defaultOptions)).toBe(true);
     expect(isSupported(block, target('15'), defaultOptions)).toBe(false);
+  });
+});
+
+describe('getPartialSupport', () => {
+  test('returns the notes of a partial entry in the target range', () => {
+    const block = support([
+      { version_added: '52' },
+      { notes: 'older behaviour', partial_implementation: true, version_added: '21', version_removed: '52' },
+    ]);
+    expect(getPartialSupport(block, target('30'))).toEqual({ notes: 'older behaviour' });
+    expect(getPartialSupport(block, target('52'))).toBeUndefined();
+  });
+
+  test('returns an empty object when the partial entry has no notes', () => {
+    const block = support({ partial_implementation: true, version_added: '1' });
+    expect(getPartialSupport(block, target('10'))).toEqual({});
+  });
+
+  test('ignores partial entries that do not apply to the target', () => {
+    const block = support({ partial_implementation: true, version_added: '100' });
+    expect(getPartialSupport(block, target('50'))).toBeUndefined();
+    expect(getPartialSupport(support({ version_added: '1' }), target('50'))).toBeUndefined();
   });
 });

@@ -1,4 +1,4 @@
-import type { SupportBlock } from '@mdn/browser-compat-data';
+import type { SimpleSupportStatement, SupportBlock } from '@mdn/browser-compat-data';
 import semver from 'semver';
 
 import { setBounded } from '~/cache_utils';
@@ -74,13 +74,54 @@ export function isSupported(supportBlock: SupportBlock, target: Target, options:
   return result;
 }
 
-function computeSupport(supportBlock: SupportBlock, target: Target, options: Options): boolean | undefined {
+function supportEntries(supportBlock: SupportBlock, target: Target): SimpleSupportStatement[] {
   const rawSupport = supportBlock[target.target.mdn];
   if (rawSupport == null) {
-    return;
+    return [];
+  }
+  return [rawSupport].flat().filter(<T>(v: T | undefined): v is T => v != null);
+}
+
+/**
+ * Whether the support entry applies to the target version.
+ */
+function matchesTargetVersion(entry: SimpleSupportStatement, targetSemver: null | semver.SemVer): boolean {
+  const added = entry.version_added;
+  if (typeof added !== 'string' || added === 'preview') {
+    return false;
   }
 
-  const supportList = [rawSupport].flat().filter(<T>(v: T | undefined): v is T => v != null);
+  if (added.startsWith('≤')) {
+    // The exact version is unknown, only an upper bound. Trust it for the
+    // addition, but still honour a known removal.
+    if (typeof entry.version_removed === 'string') {
+      const removedSemver = toSemver(entry.version_removed);
+      if (removedSemver == null || targetSemver == null || semver.lte(removedSemver, targetSemver)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  const addedSemver = toSemver(added);
+  if (addedSemver == null || targetSemver == null || !semver.lte(addedSemver, targetSemver)) {
+    return false;
+  }
+
+  if (typeof entry.version_removed === 'string') {
+    const removedSemver = toSemver(entry.version_removed);
+    // An unparseable removal (e.g. `preview`) is treated as removed to stay
+    // conservative instead of throwing or claiming support.
+    if (removedSemver == null || semver.lte(removedSemver, targetSemver)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function computeSupport(supportBlock: SupportBlock, target: Target, options: Options): boolean | undefined {
+  const supportList = supportEntries(supportBlock, target);
   if (supportList.length === 0) {
     return;
   }
@@ -104,42 +145,31 @@ function computeSupport(supportBlock: SupportBlock, target: Target, options: Opt
       continue;
     }
 
-    const added = s.version_added;
-    if (typeof added !== 'string' || added === 'preview') {
+    if (!matchesTargetVersion(s, targetSemver)) {
       continue;
-    }
-
-    if (added.startsWith('≤')) {
-      // The exact version is unknown, only an upper bound. Trust it for the
-      // addition, but still honour a known removal.
-      if (typeof s.version_removed === 'string') {
-        const removedSemver = toSemver(s.version_removed);
-        if (removedSemver == null || targetSemver == null || semver.lte(removedSemver, targetSemver)) {
-          continue;
-        }
-      }
-      return true;
-    }
-
-    const addedSemver = toSemver(added);
-    if (addedSemver == null || targetSemver == null) {
-      continue;
-    }
-    if (!semver.lte(addedSemver, targetSemver)) {
-      continue;
-    }
-
-    if (typeof s.version_removed === 'string') {
-      const removedSemver = toSemver(s.version_removed);
-      // An unparseable removal (e.g. `preview`) is treated as removed to stay
-      // conservative instead of throwing or claiming support.
-      if (removedSemver == null || semver.lte(removedSemver, targetSemver)) {
-        continue;
-      }
     }
 
     return true;
   }
 
   return false;
+}
+
+/**
+ * The notes of a partial implementation that applies to the target version.
+ *
+ * Returns `undefined` when no partial entry matches. This lets diagnostics
+ * tell a partial implementation apart from a missing one when partial
+ * implementations are not allowed.
+ */
+export function getPartialSupport(supportBlock: SupportBlock, target: Target): { notes?: string } | undefined {
+  const targetSemver = resolveTargetSemver(target);
+  for (const s of supportEntries(supportBlock, target)) {
+    if (s.partial_implementation !== true || !matchesTargetVersion(s, targetSemver)) {
+      continue;
+    }
+    const notes = Array.isArray(s.notes) ? s.notes.join(' ') : s.notes;
+    return notes == null ? {} : { notes };
+  }
+  return;
 }

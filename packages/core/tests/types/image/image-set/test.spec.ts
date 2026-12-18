@@ -19,10 +19,11 @@ testRule({
       column: 21,
       endLine: 2,
       endColumn: 79,
-      message: messages.rejected(
+      message: messages.partiallySupported(
         'types.image.image-set',
         '"image-set()" function',
         'Chrome 20',
+        'Support for <code>url</code> images only and <code>x</code> is the only supported resolution unit.',
         'https://developer.mozilla.org/docs/Web/CSS/Reference/Values/image/image-set',
       ),
     },

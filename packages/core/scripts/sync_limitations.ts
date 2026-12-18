@@ -19,7 +19,7 @@ const files: string[] = [];
 const acceptOnly = new Set<string>();
 for (const file of files) {
   const bcd = path.relative(testsRoot, path.dirname(file)).split(path.sep).join('.');
-  if (!/messages\.rejected\(/.test(fs.readFileSync(file, 'utf8'))) acceptOnly.add(bcd);
+  if (!/messages\.(?:partiallySupported|rejected)\(/.test(fs.readFileSync(file, 'utf8'))) acceptOnly.add(bcd);
 }
 
 const text = fs.readFileSync(limitationsPath, 'utf8');
