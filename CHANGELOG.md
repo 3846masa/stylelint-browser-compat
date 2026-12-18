@@ -1,5 +1,7 @@
 # Changelog
 
+## [2.0.0-alpha.3](https://github.com/3846masa/css-browser-compat/compare/v2.0.0-alpha.2...v2.0.0-alpha.3) (2026-12-18)
+
 ## [2.0.0-alpha.2](https://github.com/3846masa/css-browser-compat/compare/v2.0.0-alpha.0...v2.0.0-alpha.2) (2026-12-18)
 
 ## 2.0.0-alpha.0 (2026-12-18)
