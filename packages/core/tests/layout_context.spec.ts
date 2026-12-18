@@ -50,9 +50,9 @@ describe('layout context detection', () => {
     expect(ids).not.toContain('properties.align-items.context_grid');
   });
 
-  test('reports grid-attributed value keywords only in a grid context', () => {
-    // BCD has one entry per value keyword, with no per-context versions. Values
-    // recorded at the grid version are only trusted in a grid context.
+  test('uses the flex override outside a grid context', () => {
+    // BCD has one entry per value keyword, often at the grid version. The
+    // override table holds the flex versions for the known flex values.
     const declarations = 'align-items: stretch; justify-content: space-between;';
     const grid = featureIds(`#id { display: grid; ${declarations} }`);
     expect(grid).toContain('properties.align-items.stretch');
@@ -64,6 +64,11 @@ describe('layout context detection', () => {
       expect(ids).not.toContain('properties.align-items.stretch');
       expect(ids).not.toContain('properties.justify-content.space-between');
     }
+  });
+
+  test('keeps values that flex supports later', () => {
+    // safe is not in the override table, so its BCD version still applies.
+    expect(featureIds('#id { display: flex; align-items: safe center; }')).toContain('properties.align-items.safe');
   });
 
   test('keeps values shared by the flex and grid contexts', () => {
