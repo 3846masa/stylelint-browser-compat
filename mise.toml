@@ -1,0 +1,57 @@
+monorepo_root = true
+
+[monorepo]
+config_roots = ["packages/*"]
+
+[tools]
+node = "22.24.0"
+pnpm = "12.29.0"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.lint]
+depends = [":lint:*", "//...:lint"]
+
+[tasks."lint:eslint"]
+run = "eslint . --ignore-pattern 'packages/**' --max-warnings 0"
+
+[tasks."lint:prettier"]
+run = "prettier --check . '!packages/**'"
+
+[tasks."lint:tsc"]
+run = "tsc --noEmit -p tsconfig.json"
+
+[tasks.format]
+depends = [":format:*"]
+
+[tasks."format:prettier"]
+run = "prettier --write ."
+
+[tasks.test]
+depends = ["//...:test"]
+
+[tasks.build]
+depends = ["//...:build"]
+
+[tasks.release]
+usage = '''
+flag "--version <version>" required=#true help="bump, or an explicit version (e.g. 2.0.0 or 2.0.1-alpha.0)"
+'''
+depends = [
+  "release:release-it --version {{ usage.version }}",
+  "release:publish",
+]
+
+[tasks."release:release-it"]
+usage = '''
+flag "--version <version>" required=#true help="bump, or an explicit version (e.g. 2.0.0 or 2.0.1-alpha.0)"
+'''
+run = '''
+increment="${usage_version#bump}"
+release-it --ci ${increment:+--increment "$increment"}
+'''
+
+[tasks."release:publish"]
+depends = ["//...:release:publish"]
+wait_for = ["release:release-it"]
