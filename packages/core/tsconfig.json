@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "paths": {
+      "~/*": ["./src/*"],
+      "~/test_utils": ["./tests/test_utils"]
+    },
+    "resolveJsonModule": true,
+    "target": "ES2022",
+    "types": ["node"]
+  },
+  "exclude": ["lib", "node_modules"],
+  "extends": "@3846masa/configs/typescript/tsconfig.json"
+}

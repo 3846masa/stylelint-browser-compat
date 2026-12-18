@@ -1,0 +1,38 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      allow: {
+        features: ['properties.flex'],
+      },
+      browserslist: 'ie 8',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        #id {
+          flex: stretch;
+        }
+      `,
+      line: 2,
+      column: 9,
+      endLine: 2,
+      endColumn: 16,
+      message: messages.rejected(
+        'properties.flex.stretch',
+        '"stretch" value specified as flex',
+        'IE 8',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex',
+      ),
+    },
+  ],
+});

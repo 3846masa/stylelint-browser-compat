@@ -1,0 +1,59 @@
+{
+  "name": "eslint-plugin-css-browser-compat",
+  "version": "2.0.0",
+  "description": "Yet another ESLint plugin for @eslint/css to detect compatibility of CSS features.",
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "@eslint/css",
+    "css",
+    "linter",
+    "compatibility"
+  ],
+  "homepage": "https://github.com/3846masa/css-browser-compat/tree/main/packages/eslint-plugin-css-browser-compat#readme",
+  "bugs": {
+    "url": "https://github.com/3846masa/css-browser-compat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/3846masa/css-browser-compat.git",
+    "directory": "packages/eslint-plugin-css-browser-compat"
+  },
+  "funding": "https://github.com/sponsors/3846masa",
+  "license": "MIT",
+  "author": "3846masa <3846masahiro+git@gmail.com>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib",
+    "LIMITATIONS.md",
+    "docs/assets"
+  ],
+  "dependencies": {
+    "@3846masa/css-browser-compat": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/css": "2.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@eslint/css": "^2.0.0",
+    "eslint": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

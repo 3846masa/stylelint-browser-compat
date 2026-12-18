@@ -1,0 +1,43 @@
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.lint]
+depends = [":lint:*"]
+
+[tasks.build]
+run = "tsdown"
+
+[tasks."lint:eslint"]
+run = "eslint . --max-warnings 0"
+
+[tasks."lint:prettier"]
+run = "prettier --check ."
+
+[tasks.test]
+depends = [":test:vitest"]
+
+[tasks."test:vitest"]
+run = "vitest run"
+
+[tasks."lint:tsc"]
+run = "tsc --noEmit"
+
+[tasks."lint:publint"]
+depends = [":build"]
+run = "publint"
+
+[tasks."lint:attw"]
+depends = [":build"]
+run = "attw --pack . --profile esm-only"
+
+[tasks."lint:spec-files"]
+run = "node scripts/create_spec_file.ts --check"
+
+[tasks."lint:limitations"]
+run = "node scripts/sync_limitations.ts --check"
+
+[tasks."sync:limitations"]
+run = "node scripts/sync_limitations.ts"
+
+[tasks."release:publish"]
+run = 'pnpm publish --no-git-checks --access public --provenance --tag "${DIST_TAG:-latest}"'

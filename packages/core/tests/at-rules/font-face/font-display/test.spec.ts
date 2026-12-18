@@ -1,0 +1,38 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      allow: {
+        features: ['at-rules.font-face'],
+      },
+      browserslist: 'chrome 59',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        @font-face {
+          font-display: auto;
+        }
+      `,
+      line: 2,
+      column: 3,
+      endLine: 2,
+      endColumn: 15,
+      message: messages.rejected(
+        'at-rules.font-face.font-display',
+        '"font-display" descriptor of the @font-face',
+        'Chrome 59',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@font-face/font-display',
+      ),
+    },
+  ],
+});

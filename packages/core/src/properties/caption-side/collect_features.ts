@@ -1,0 +1,35 @@
+import type { Feature } from '~/types';
+
+const NON_STANDARD_VALUE_LIST = ['top-outside', 'bottom-outside'];
+
+type Params = {
+  nodes: import('~/value_parser').Node[];
+  parent: import('~/document').Declaration;
+};
+
+export function collectFeatures({ nodes, parent }: Params): Feature[] {
+  const prop = parent.prop.replace(/^-(webkit|moz|ms|o)-/, '');
+  if (prop !== 'caption-side') {
+    return [];
+  }
+
+  const features: Feature[] = [];
+
+  const offset = parent.valueStartIndex;
+  const node = nodes[0];
+
+  if (node?.type === 'word' && NON_STANDARD_VALUE_LIST.includes(node.value)) {
+    const index = offset + node.sourceIndex;
+    const endIndex = offset + node.sourceEndIndex;
+
+    features.push({
+      endIndex,
+      id: `properties.caption-side.${node.value}`,
+      index,
+      name: `"${node.value}" value specified as caption-side`,
+      node: parent,
+    });
+  }
+
+  return features;
+}

@@ -1,0 +1,45 @@
+import type { Feature } from '~/types';
+
+type Params = {
+  nodes: import('~/value_parser').Node[];
+  parent: import('~/document').Declaration;
+};
+
+export function collectFeatures({ nodes, parent }: Params): Feature[] {
+  if (parent.prop !== '-moz-user-input') {
+    return [];
+  }
+
+  const features: Feature[] = [];
+  const offset = parent.valueStartIndex;
+
+  for (const node of nodes) {
+    if (node.type !== 'word') {
+      continue;
+    }
+
+    const index = offset + node.sourceIndex;
+    const endIndex = offset + node.sourceEndIndex;
+
+    if (node.value === 'auto') {
+      features.push({
+        endIndex,
+        id: `properties.-moz-user-input.auto`,
+        index,
+        name: `"auto" value specified as -moz-user-input`,
+        node: parent,
+      });
+    }
+    if (node.value === 'none') {
+      features.push({
+        endIndex,
+        id: `properties.-moz-user-input.none`,
+        index,
+        name: `"none" value specified as -moz-user-input`,
+        node: parent,
+      });
+    }
+  }
+
+  return features;
+}
