@@ -2,13 +2,14 @@ import path from 'node:path';
 
 import type * as csstree from '@eslint/css-tree';
 import browserslist from 'browserslist';
+import semver from 'semver';
 
 import { getCompatIdentifier } from '~/bcd';
 import { setBounded } from '~/cache_utils';
 import { collectFeatures } from '~/collect_features';
 import { createDocumentView } from '~/document';
 import { CompatError } from '~/errors';
-import { getPartialSupport, isSupported } from '~/is_supported';
+import { getPartialSupport, isSupported, supportVersion } from '~/is_supported';
 import { messages } from '~/messages';
 import { parseOptions } from '~/options';
 import type { Options } from '~/options';
@@ -83,6 +84,40 @@ function findMdnUrl(featureId: string): string | undefined {
   return;
 }
 
+/**
+ * Whether a generic value feature is only attributed to the grid layout
+ * context for this target.
+ *
+ * BCD records one support entry per value keyword, without per-layout-context
+ * versions. When that entry is at least as new as the grid context, it may
+ * describe grid support only, so it is not reported outside a grid context.
+ */
+function isGridAttributedValue(feature: Feature, target: Target): boolean {
+  if (feature.layoutContext == null || feature.layoutContext === 'grid') {
+    return false;
+  }
+  const parts = feature.id.split('.');
+  if (parts.length !== 3 || parts[0] !== 'properties') {
+    return false;
+  }
+  const prop = parts[1] as string;
+  const gridCompat =
+    getCompatIdentifier(`properties.${prop}.context_grid`) ?? getCompatIdentifier(`properties.${prop}.grid_context`);
+  const flexCompat =
+    getCompatIdentifier(`properties.${prop}.context_flex`) ?? getCompatIdentifier(`properties.${prop}.flex_context`);
+  const valueVersion = supportVersion(getCompatIdentifier(feature.id)?.__compat?.support, target);
+  const gridVersion = supportVersion(gridCompat?.__compat?.support, target);
+  if (valueVersion == null || gridVersion == null) {
+    return false;
+  }
+  // A value shared by both contexts is not grid-specific.
+  const flexVersion = supportVersion(flexCompat?.__compat?.support, target);
+  if (flexVersion != null && semver.eq(valueVersion, flexVersion)) {
+    return false;
+  }
+  return semver.gte(valueVersion, gridVersion);
+}
+
 function diagnoseFeature(feature: Feature, targets: Target[], options: Options): Diagnostic[] {
   const start = feature.node.startOffset + feature.index;
   const end = feature.node.startOffset + feature.endIndex;
@@ -113,6 +148,9 @@ function diagnoseFeature(feature: Feature, targets: Target[], options: Options):
   }
 
   const unsupportedTargets = targets.filter((target) => {
+    if (isGridAttributedValue(feature, target)) {
+      return false;
+    }
     return isSupported(support, target, { allow: options.allow }) === false;
   });
 

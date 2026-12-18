@@ -156,6 +156,41 @@ function computeSupport(supportBlock: SupportBlock, target: Target, options: Opt
 }
 
 /**
+ * The lowest plain `version_added` for the target, or null.
+ *
+ * Prefixed, flagged, partial and alternative-name entries are skipped, so the
+ * result describes plain support for the syntax that was written.
+ */
+export function supportVersion(supportBlock: SupportBlock | undefined, target: Target): null | semver.SemVer {
+  if (supportBlock == null) {
+    return null;
+  }
+  let lowest: null | semver.SemVer = null;
+  for (const s of supportEntries(supportBlock, target)) {
+    if (
+      (s.flags?.length ?? 0) > 0 ||
+      s.partial_implementation === true ||
+      s.prefix != null ||
+      s.alternative_name != null
+    ) {
+      continue;
+    }
+    const added = s.version_added;
+    if (typeof added !== 'string' || added === 'preview' || added.startsWith('≤')) {
+      continue;
+    }
+    const parsed = toSemver(added);
+    if (parsed == null) {
+      continue;
+    }
+    if (lowest == null || semver.lt(parsed, lowest)) {
+      lowest = parsed;
+    }
+  }
+  return lowest;
+}
+
+/**
  * The notes of a partial implementation that applies to the target version.
  *
  * Returns `undefined` when no partial entry matches. This lets diagnostics

@@ -50,16 +50,25 @@ describe('layout context detection', () => {
     expect(ids).not.toContain('properties.align-items.context_grid');
   });
 
-  test('reports value keywords in every layout context', () => {
-    // BCD has one entry per value keyword, with no per-context versions, so the
-    // keyword is reported the same way whatever the layout context is.
-    for (const display of ['flex', 'inline-flex', 'grid', null]) {
-      const declarations = 'align-items: stretch; justify-content: space-between;';
+  test('reports grid-attributed value keywords only in a grid context', () => {
+    // BCD has one entry per value keyword, with no per-context versions. Values
+    // recorded at the grid version are only trusted in a grid context.
+    const declarations = 'align-items: stretch; justify-content: space-between;';
+    const grid = featureIds(`#id { display: grid; ${declarations} }`);
+    expect(grid).toContain('properties.align-items.stretch');
+    expect(grid).toContain('properties.justify-content.space-between');
+
+    for (const display of ['flex', 'inline-flex', null]) {
       const code = display == null ? `#id { ${declarations} }` : `#id { display: ${display}; ${declarations} }`;
       const ids = featureIds(code);
-      expect(ids).toContain('properties.align-items.stretch');
-      expect(ids).toContain('properties.justify-content.space-between');
+      expect(ids).not.toContain('properties.align-items.stretch');
+      expect(ids).not.toContain('properties.justify-content.space-between');
     }
+  });
+
+  test('keeps values shared by the flex and grid contexts', () => {
+    // place-content: center is recorded at the same version for both contexts.
+    expect(featureIds('#id { display: flex; place-content: center; }')).toContain('properties.place-content.center');
   });
 
   test('reports a partial implementation as partially supported', () => {

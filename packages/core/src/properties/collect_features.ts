@@ -73,10 +73,12 @@ function resolveValueFeatureId(prop: string, value: string, isFunction: boolean)
 }
 
 function collectGenericValueFeatures({
+  layoutContext,
   node,
   normalizedProps,
   valueRoot,
 }: {
+  layoutContext: 'flex' | 'grid' | 'unknown';
   node: import('~/document').Declaration;
   normalizedProps: string;
   valueRoot: import('~/value_parser').ParsedValue;
@@ -99,6 +101,7 @@ function collectGenericValueFeatures({
         endIndex: offset + valueNode.sourceEndIndex,
         id: featureId,
         index: offset + valueNode.sourceIndex,
+        layoutContext,
         name: `"${valueNode.value}()" function specified as ${normalizedProps}`,
         node,
       });
@@ -124,6 +127,7 @@ function collectGenericValueFeatures({
       endIndex: offset + valueNode.sourceEndIndex,
       id: featureId,
       index: offset + valueNode.sourceIndex,
+      layoutContext,
       name: `"${valueNode.rawValue}" value specified as ${normalizedProps}`,
       node,
     });
@@ -726,7 +730,15 @@ export function collectFeatures({ context = {}, node, valueRoot }: Params): Feat
     }
   }
 
-  featureGroups.push(collectGenericValueFeatures({ node, normalizedProps, valueRoot }));
+  const display = context.display ?? '';
+  featureGroups.push(
+    collectGenericValueFeatures({
+      layoutContext: isGridDisplay(display) ? 'grid' : isFlexDisplay(display) ? 'flex' : 'unknown',
+      node,
+      normalizedProps,
+      valueRoot,
+    }),
+  );
   featureGroups.push(collectContextFeatures({ context, node, normalizedProps, valueRoot }));
   featureGroups.push(collectValueSyntaxFeatures({ context, node, normalizedProps, valueRoot }));
 

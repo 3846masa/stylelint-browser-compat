@@ -18,6 +18,7 @@ export type Feature = {
   endIndex: number;
   id: string;
   index: number;
+  layoutContext?: 'flex' | 'grid' | 'unknown';
   name: string;
   node: DocumentNode;
   prefix?: string;
