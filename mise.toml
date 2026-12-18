@@ -38,9 +38,9 @@ depends = ["//...:build"]
 usage = '''
 flag "--version <version>" required=#true help="bump, or an explicit version (e.g. 2.0.0 or 2.0.1-alpha.0)"
 '''
-depends = [
-  "release:release-it --version {{ usage.version }}",
-  "release:publish",
+run = [
+  { task = "release:release-it", args = ["--version", "{{ usage.version }}"] },
+  { task = "release:publish" },
 ]
 
 [tasks."release:release-it"]
@@ -54,4 +54,3 @@ release-it --ci ${increment:+--increment "$increment"}
 
 [tasks."release:publish"]
 depends = ["//...:release:publish"]
-wait_for = ["release:release-it"]
