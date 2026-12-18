@@ -1,6 +1,6 @@
 {
   "name": "@3846masa/css-browser-compat",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.2",
   "description": "Yet another CSS compatibility checker, shared by the stylelint and ESLint adapters.",
   "keywords": [
     "css",
