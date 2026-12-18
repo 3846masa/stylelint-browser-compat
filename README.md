@@ -26,7 +26,7 @@ The document tree is walked and each syntax construct (selectors, at-rule prelud
 ### stylelint
 
 ```bash
-$ npm install --dev stylelint stylelint-browser-compat
+$ npm install --dev stylelint stylelint-browser-compat @eslint/css-tree
 ```
 
 ```js

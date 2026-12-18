@@ -227,9 +227,6 @@ importers:
 
   packages/core:
     dependencies:
-      '@eslint/css-tree':
-        specifier: '>=4.0.0 <5.0.0'
-        version: 4.1.5
       '@mdn/browser-compat-data':
         specifier: 8.1.13
         version: 8.1.13
@@ -243,6 +240,9 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
+      '@eslint/css-tree':
+        specifier: 4.1.5
+        version: 4.1.5
       '@types/common-tags':
         specifier: 1.8.4
         version: 1.8.4
@@ -295,10 +295,10 @@ importers:
       '@3846masa/css-browser-compat':
         specifier: workspace:*
         version: link:../core
-      '@eslint/css-tree':
-        specifier: '>=4.0.0 <5.0.0'
-        version: 4.1.5
     devDependencies:
+      '@eslint/css-tree':
+        specifier: 4.1.5
+        version: 4.1.5
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8

@@ -38,10 +38,10 @@
     "docs/assets"
   ],
   "dependencies": {
-    "@3846masa/css-browser-compat": "workspace:*",
-    "@eslint/css-tree": ">=4.0.0 <5.0.0"
+    "@3846masa/css-browser-compat": "workspace:*"
   },
   "devDependencies": {
+    "@eslint/css-tree": "4.1.5",
     "@types/node": "22.20.8",
     "stylelint": "18.2.0",
     "tsdown": "0.23.10",
@@ -49,6 +49,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@eslint/css-tree": "^4.0.0",
     "stylelint": "^18.0.0"
   },
   "engines": {

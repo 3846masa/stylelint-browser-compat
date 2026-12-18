@@ -16,7 +16,7 @@ The package consumes a [CSSTree](https://github.com/csstree/csstree)-compatible 
 ## Install
 
 ```bash
-$ npm install @3846masa/css-browser-compat
+$ npm install @3846masa/css-browser-compat @eslint/css-tree
 ```
 
 ## Usage

@@ -16,7 +16,7 @@ This plugin checks whether the CSS you write is supported by the browsers you ta
 ## Install
 
 ```bash
-$ npm install --dev stylelint stylelint-browser-compat
+$ npm install --dev stylelint stylelint-browser-compat @eslint/css-tree
 ```
 
 ## Usage
