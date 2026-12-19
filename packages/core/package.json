@@ -1,0 +1,64 @@
+{
+  "name": "@3846masa/css-browser-compat",
+  "version": "2.0.0-alpha.5",
+  "description": "Yet another CSS compatibility checker, shared by the stylelint and ESLint adapters.",
+  "keywords": [
+    "css",
+    "linter",
+    "compatibility",
+    "browser-compat-data"
+  ],
+  "homepage": "https://github.com/3846masa/css-browser-compat/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/3846masa/css-browser-compat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/3846masa/css-browser-compat.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "3846masa <3846masahiro+git@gmail.com>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib",
+    "LIMITATIONS.md",
+    "NOTICE",
+    "docs/assets"
+  ],
+  "dependencies": {
+    "@mdn/browser-compat-data": "8.1.13",
+    "browserslist": "4.29.6",
+    "semver": "7.8.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/css-tree": "4.1.5",
+    "@types/common-tags": "1.8.4",
+    "@types/node": "22.20.8",
+    "@types/semver": "7.8.0",
+    "common-tags": "1.8.2",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@eslint/css-tree": ">=4.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

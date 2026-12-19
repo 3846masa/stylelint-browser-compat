@@ -1,0 +1,52 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      browserslist: 'ie 6',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        #id {
+          grid-row-start: auto;
+        }
+      `,
+      line: 2,
+      column: 3,
+      endLine: 2,
+      endColumn: 17,
+      message: messages.rejected(
+        'properties.grid-row-start',
+        '"grid-row-start" property',
+        'IE 6',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-row-start',
+      ),
+    },
+    {
+      code: stripIndent`
+        #id {
+          grid-row-start: auto;
+        }
+      `,
+      line: 2,
+      column: 19,
+      endLine: 2,
+      endColumn: 23,
+      message: messages.rejected(
+        'properties.grid-row-start.auto',
+        '"auto" value specified as grid-row-start',
+        'IE 6',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-row-start',
+      ),
+    },
+  ],
+});

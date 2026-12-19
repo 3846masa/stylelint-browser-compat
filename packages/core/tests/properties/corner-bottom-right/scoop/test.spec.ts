@@ -1,0 +1,38 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      allow: {
+        features: ['properties.corner-bottom-right'],
+      },
+      browserslist: 'ie 8',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        #id {
+          corner-bottom-right: scoop;
+        }
+      `,
+      line: 2,
+      column: 24,
+      endLine: 2,
+      endColumn: 29,
+      message: messages.rejected(
+        'properties.corner-bottom-right.scoop',
+        '"scoop" value specified as corner-bottom-right',
+        'IE 8',
+        '',
+      ),
+    },
+  ],
+});
