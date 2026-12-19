@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>3846masa/configs//renovate/default#fde6015cc9703c2aee5630993ba80e43ce7120ba"],
+  "npm": {
+    "packageRules": [
+      {
+        "automerge": false,
+        "matchPackageNames": ["@mdn/browser-compat-data"]
+      },
+      {
+        "enabled": false,
+        "matchDepTypes": ["peerDependencies"]
+      },
+      {
+        "allowedVersions": "^14.0.0",
+        "matchDepNames": ["stylelint__v14"]
+      },
+      {
+        "allowedVersions": "14.16.0",
+        "matchDepNames": ["stylelint__v14.16.0"]
+      },
+      {
+        "allowedVersions": "^15.0.0",
+        "matchDepNames": ["stylelint__v15"]
+      },
+      {
+        "allowedVersions": "^16.0.0",
+        "matchDepNames": ["stylelint__v16"]
+      },
+      {
+        "allowedVersions": "^17.0.0",
+        "matchDepNames": ["stylelint__v17"]
+      },
+      {
+        "allowedVersions": "^9.0.0",
+        "matchDepNames": ["eslint__v9"]
+      },
+      {
+        "allowedVersions": "9.6.0",
+        "matchDepNames": ["eslint__v9.6.0"]
+      }
+    ]
+  }
+}

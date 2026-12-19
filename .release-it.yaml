@@ -1,0 +1,22 @@
+git:
+  tagName: 'v${version}'
+  commitMessage: 'chore: release v${version}'
+  pushArgs: ['--follow-tags']
+github:
+  release: true
+  releaseName: 'Release v${version}'
+  tokenRef: RELEASE_GITHUB_TOKEN
+npm:
+  publish: false
+hooks:
+  'before:git:release': 'prettier --write CHANGELOG.md && git add CHANGELOG.md'
+plugins:
+  '@release-it/conventional-changelog':
+    infile: CHANGELOG.md
+    preset:
+      name: conventionalcommits
+  '@release-it/bumper':
+    out:
+      - packages/core/package.json
+      - packages/stylelint-browser-compat/package.json
+      - packages/eslint-plugin-css-browser-compat/package.json

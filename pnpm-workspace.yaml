@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+allowBuilds:
+  tsdown: true
+engineStrict: true
+savePrefix: ''
+shellEmulator: true
