@@ -1,0 +1,38 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      allow: {
+        features: ['properties.column-rule'],
+      },
+      browserslist: 'opera 12.1',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        #id {
+          column-rule: currentColor;
+        }
+      `,
+      line: 2,
+      column: 16,
+      endLine: 2,
+      endColumn: 28,
+      message: messages.rejected(
+        'properties.column-rule.currentColor',
+        '"currentColor" value specified as column-rule',
+        'Opera 12.1',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule',
+      ),
+    },
+  ],
+});

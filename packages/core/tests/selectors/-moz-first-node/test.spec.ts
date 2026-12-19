@@ -1,0 +1,28 @@
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [true, { browserslist: 'firefox 54' }],
+  reject: [
+    {
+      code: stripIndent`
+        :-moz-first-node {
+        }
+      `,
+      column: 1,
+      endColumn: 17,
+      endLine: 1,
+      line: 1,
+      message: messages.rejected(
+        'selectors.-moz-first-node',
+        '":-moz-first-node" pseudo-class',
+        'Firefox 54',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:-moz-first-node',
+      ),
+    },
+  ],
+});

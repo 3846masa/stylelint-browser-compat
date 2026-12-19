@@ -1,0 +1,38 @@
+/* eslint-disable sort/object-properties */
+import { stripIndent } from 'common-tags';
+
+import { messages } from '~/messages';
+import { getTestRule } from '~/test_utils';
+
+const testRule = getTestRule();
+
+testRule({
+  config: [
+    true,
+    {
+      allow: {
+        features: ['at-rules.property'],
+      },
+      browserslist: 'chrome 84',
+    },
+  ],
+  reject: [
+    {
+      code: stripIndent`
+        @property --property-name {
+          inherits: false;
+        }
+      `,
+      line: 2,
+      column: 3,
+      endLine: 2,
+      endColumn: 11,
+      message: messages.rejected(
+        'at-rules.property.inherits',
+        '"inherits" descriptor of the @property',
+        'Chrome 84',
+        'https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property/inherits',
+      ),
+    },
+  ],
+});
